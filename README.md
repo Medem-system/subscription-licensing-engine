@@ -8,6 +8,12 @@ A B2B reporting workspace has three seats on Starter. Its owner wants a fourth t
 
 [Architecture and lifecycle](design/architecture.md) · [Test evidence](evidence/README.md) · [Local walkthrough](#reproduce-the-preview) · [Roadmap](#roadmap)
 
+## Product Leadership & Architecture Competencies
+
+I own the product decisions for this preview. For a customer moving from three seats to ten, I defined which price the customer accepts, how to prorate the remaining term and when the fourth seat becomes usable. The purchase receipt fixes the agreed term. A confirmed settlement activates the entitlement.
+
+I required the ledger, payment movement and license history to agree after a retry or a crash. I reviewed those records before accepting the purchase and upgrade workflows. Codex implemented the scoped changes and ran the checks. The public v0.2 release contains 41 verified files. All payments are synthetic. [Release snapshot](https://github.com/Medem-system/subscription-licensing-engine/releases/tag/portfolio-preview-v0.2) · [Recorded evidence](evidence/README.md)
+
 ## Follow the money
 
 | Offer | Monthly price | Active seats | Included capabilities |
@@ -37,7 +43,7 @@ Elen Medem defined the reporting-workspace customer, the three offer tiers, the 
 
 ## Verified baseline
 
-The accepted suite contains **15 unique automated tests**. Two recorded runs on the same Mac passed all 15, in 32.90 s and 31.06 s. The suite combines PostgreSQL and loopback HTTP integration scenarios with a focused pricing arithmetic test. A controlled SIGKILL left one captured upgrade outstanding locally. Restart completed the €28.06 adjustment once. A migration test loaded a prior paid workspace, applied the migration twice and checked its original financial rows, seat and access. [Logs, financial evidence and scope](evidence/README.md)
+The accepted suite contains **15 distinct automated tests**. Two recorded runs on the same Mac passed all 15, in 32.90 s and 31.06 s. The suite combines PostgreSQL and loopback HTTP integration scenarios with a focused pricing arithmetic test. A controlled SIGKILL left one captured upgrade outstanding locally. Restart completed the €28.06 adjustment once. A migration test loaded a prior paid workspace, applied the migration twice and checked its original financial rows, seat and access. [Logs, financial evidence and scope](evidence/README.md)
 
 ## Reproduce the preview
 
