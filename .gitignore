@@ -1,0 +1,13 @@
+.DS_Store
+.venv/
+.local/
+.pytest_cache/
+__pycache__/
+*.pyc
+/audit-output/
+.ruff_cache/
+/walkthrough.json
+
+/runtime.nosync/
+/clean.nosync/
+/.history.nosync/

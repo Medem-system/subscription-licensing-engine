@@ -1,0 +1,443 @@
+{
+  "run": "audit_gate1",
+  "business_clock": "controlled UTC",
+  "http": [
+    {
+      "method": "GET",
+      "path": "plans",
+      "actor": "alice",
+      "status": 200,
+      "body": [
+        {
+          "version": "starter-v1",
+          "monthly_cents": 1900,
+          "cap": 3,
+          "scheduling": false,
+          "currency": "EUR",
+          "reports": true,
+          "export_csv": true
+        },
+        {
+          "version": "professional-v1",
+          "monthly_cents": 4900,
+          "cap": 10,
+          "scheduling": false,
+          "currency": "EUR",
+          "reports": true,
+          "export_csv": true
+        },
+        {
+          "version": "enterprise-v1",
+          "monthly_cents": 14900,
+          "cap": 50,
+          "scheduling": true,
+          "currency": "EUR",
+          "reports": true,
+          "export_csv": true
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "checkout-previews",
+      "actor": "alice",
+      "status": 201,
+      "body": {
+        "checkout_id": "54fb91c9-4d9c-4c94-8e06-d99201013caf",
+        "offer_version": "starter-v1",
+        "amount_cents": 1900,
+        "currency": "EUR",
+        "expires_at": "2027-05-01T00:03:30+00:00",
+        "previewed_at": "2027-04-30T23:58:30+00:00",
+        "estimated_end_if_accepted_now": "2027-05-30T23:58:30+00:00",
+        "term_rule": "One calendar month from server acceptance in UTC, clamped to month end"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "subscriptions",
+      "actor": "alice",
+      "status": 202,
+      "body": {
+        "subscription_id": "b72efd15-146b-4350-a96e-f67ec441121d",
+        "invoice_id": "52d57f47-c3a0-4a8c-a0be-1000e18ae8ad",
+        "operation_id": "5c91f448-e6cb-4dbf-96c3-d87cc6c4dafe",
+        "checkout_id": "54fb91c9-4d9c-4c94-8e06-d99201013caf",
+        "accepted_at": "2027-04-30T23:59:00+00:00",
+        "term_end": "2027-05-30T23:59:00+00:00",
+        "amount_cents": 1900,
+        "currency": "EUR",
+        "status_url": "/v1/operations/5c91f448-e6cb-4dbf-96c3-d87cc6c4dafe",
+        "state": "pending"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "subscriptions",
+      "actor": "alice",
+      "status": 202,
+      "body": {
+        "state": "pending",
+        "currency": "EUR",
+        "term_end": "2027-05-30T23:59:00+00:00",
+        "invoice_id": "52d57f47-c3a0-4a8c-a0be-1000e18ae8ad",
+        "status_url": "/v1/operations/5c91f448-e6cb-4dbf-96c3-d87cc6c4dafe",
+        "accepted_at": "2027-04-30T23:59:00+00:00",
+        "checkout_id": "54fb91c9-4d9c-4c94-8e06-d99201013caf",
+        "amount_cents": 1900,
+        "operation_id": "5c91f448-e6cb-4dbf-96c3-d87cc6c4dafe",
+        "subscription_id": "b72efd15-146b-4350-a96e-f67ec441121d"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "workspaces/alpha/access?capability=export_csv",
+      "actor": "alice",
+      "status": 200,
+      "body": {
+        "allowed": false,
+        "reason": "no_current_paid_grant"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "simulator/events",
+      "actor": "simulator",
+      "status": 202,
+      "body": {
+        "event_id": "551e9776-ae6b-4e00-b053-5dd25ec70483",
+        "receipt": "saved"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "simulator/events",
+      "actor": "simulator",
+      "status": 200,
+      "body": {
+        "event_id": "551e9776-ae6b-4e00-b053-5dd25ec70483",
+        "receipt": "duplicate"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "simulator/events",
+      "actor": "simulator",
+      "status": 202,
+      "body": {
+        "event_id": "7391c6ce-1d37-4a46-8db1-29beebaf7b1a",
+        "receipt": "saved"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "workspaces/alpha/access?capability=export_csv",
+      "actor": "alice",
+      "status": 200,
+      "body": {
+        "allowed": true,
+        "reason": "included",
+        "offer_version": "starter-v1",
+        "valid_until": "2027-05-30T23:59:00+00:00"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "subscriptions/b72efd15-146b-4350-a96e-f67ec441121d",
+      "actor": "alice",
+      "status": 200,
+      "body": {
+        "id": "b72efd15-146b-4350-a96e-f67ec441121d",
+        "workspace": "alpha",
+        "plan": "starter-v1",
+        "preview": "54fb91c9-4d9c-4c94-8e06-d99201013caf",
+        "accepted": "2027-04-30T23:59:00+00:00",
+        "term_end": "2027-05-30T23:59:00+00:00",
+        "state": "active",
+        "revision": 1
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "workspaces/alpha/active-seats",
+      "actor": "alice",
+      "status": 200,
+      "body": {
+        "active_member_ids": [
+          "alice",
+          "amy",
+          "ada"
+        ],
+        "revision": 2
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "workspaces/alpha/active-seats",
+      "actor": "alice",
+      "status": 409,
+      "body": {
+        "detail": "seat_limit"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "subscriptions/b72efd15-146b-4350-a96e-f67ec441121d",
+      "actor": "bob",
+      "status": 404,
+      "body": {
+        "detail": "subscription_not_found"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "subscriptions/b72efd15-146b-4350-a96e-f67ec441121d",
+      "actor": "amy",
+      "status": 403,
+      "body": {
+        "detail": "owner_required"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "operations/5c91f448-e6cb-4dbf-96c3-d87cc6c4dafe",
+      "actor": "alice",
+      "status": 200,
+      "body": {
+        "id": "5c91f448-e6cb-4dbf-96c3-d87cc6c4dafe",
+        "state": "settled",
+        "invoice_id": "52d57f47-c3a0-4a8c-a0be-1000e18ae8ad",
+        "amount_cents": 1900,
+        "currency": "EUR",
+        "invoice_state": "paid"
+      }
+    }
+  ],
+  "before_local_settlement": {
+    "subscriptions": [
+      {
+        "id": "b72efd15-146b-4350-a96e-f67ec441121d",
+        "workspace": "alpha",
+        "plan": "starter-v1",
+        "preview": "54fb91c9-4d9c-4c94-8e06-d99201013caf",
+        "accepted": "2027-04-30 23:59:00+00:00",
+        "term_end": "2027-05-30 23:59:00+00:00",
+        "state": "pending"
+      }
+    ],
+    "invoices": [
+      {
+        "id": "52d57f47-c3a0-4a8c-a0be-1000e18ae8ad",
+        "subscription": "b72efd15-146b-4350-a96e-f67ec441121d",
+        "plan": "starter-v1",
+        "cents": 1900,
+        "currency": "EUR",
+        "state": "open"
+      }
+    ],
+    "operations": [
+      {
+        "id": "5c91f448-e6cb-4dbf-96c3-d87cc6c4dafe",
+        "invoice": "52d57f47-c3a0-4a8c-a0be-1000e18ae8ad",
+        "state": "submitted",
+        "lease_until": null
+      }
+    ],
+    "journal": [],
+    "licenses": [],
+    "seats": [],
+    "inbox": [],
+    "exceptions": [],
+    "audit": [
+      {
+        "sequence": 1,
+        "workspace": "alpha",
+        "actor": "alice",
+        "action": "checkout_preview",
+        "ref": "54fb91c9-4d9c-4c94-8e06-d99201013caf",
+        "recorded_at": "2027-04-30 23:58:30+00:00"
+      },
+      {
+        "sequence": 2,
+        "workspace": "alpha",
+        "actor": "alice",
+        "action": "terms_accepted",
+        "ref": "54fb91c9-4d9c-4c94-8e06-d99201013caf",
+        "recorded_at": "2027-04-30 23:59:00+00:00"
+      },
+      {
+        "sequence": 3,
+        "workspace": "alpha",
+        "actor": "alice",
+        "action": "purchase_queued",
+        "ref": "5c91f448-e6cb-4dbf-96c3-d87cc6c4dafe",
+        "recorded_at": "2027-04-30 23:59:00+00:00"
+      }
+    ],
+    "provider_register": [
+      {
+        "operation": "5c91f448-e6cb-4dbf-96c3-d87cc6c4dafe",
+        "movement": "a40f42a5-cb40-4f2e-8d32-fabef8a5abda",
+        "event_id": "551e9776-ae6b-4e00-b053-5dd25ec70483",
+        "cents": 1900,
+        "currency": "EUR",
+        "captured_at": "2027-04-30 23:59:00+00:00"
+      }
+    ]
+  },
+  "after_replayed_delivery": {
+    "subscriptions": [
+      {
+        "id": "b72efd15-146b-4350-a96e-f67ec441121d",
+        "workspace": "alpha",
+        "plan": "starter-v1",
+        "preview": "54fb91c9-4d9c-4c94-8e06-d99201013caf",
+        "accepted": "2027-04-30 23:59:00+00:00",
+        "term_end": "2027-05-30 23:59:00+00:00",
+        "state": "active"
+      }
+    ],
+    "invoices": [
+      {
+        "id": "52d57f47-c3a0-4a8c-a0be-1000e18ae8ad",
+        "subscription": "b72efd15-146b-4350-a96e-f67ec441121d",
+        "plan": "starter-v1",
+        "cents": 1900,
+        "currency": "EUR",
+        "state": "paid"
+      }
+    ],
+    "operations": [
+      {
+        "id": "5c91f448-e6cb-4dbf-96c3-d87cc6c4dafe",
+        "invoice": "52d57f47-c3a0-4a8c-a0be-1000e18ae8ad",
+        "state": "settled",
+        "lease_until": null
+      }
+    ],
+    "journal": [
+      {
+        "movement": "a40f42a5-cb40-4f2e-8d32-fabef8a5abda",
+        "operation": "5c91f448-e6cb-4dbf-96c3-d87cc6c4dafe",
+        "invoice": "52d57f47-c3a0-4a8c-a0be-1000e18ae8ad",
+        "cents": 1900,
+        "currency": "EUR",
+        "captured_at": "2027-04-30 23:59:00+00:00"
+      }
+    ],
+    "licenses": [
+      {
+        "workspace": "alpha",
+        "subscription": "b72efd15-146b-4350-a96e-f67ec441121d",
+        "plan": "starter-v1",
+        "movement": "a40f42a5-cb40-4f2e-8d32-fabef8a5abda",
+        "cap": 3,
+        "starts": "2027-05-01 00:01:00+00:00",
+        "ends": "2027-05-30 23:59:00+00:00"
+      }
+    ],
+    "seats": [
+      {
+        "workspace": "alpha",
+        "actor": "ada",
+        "slot": 3,
+        "cap": 3
+      },
+      {
+        "workspace": "alpha",
+        "actor": "alice",
+        "slot": 1,
+        "cap": 3
+      },
+      {
+        "workspace": "alpha",
+        "actor": "amy",
+        "slot": 2,
+        "cap": 3
+      }
+    ],
+    "inbox": [
+      {
+        "event_id": "551e9776-ae6b-4e00-b053-5dd25ec70483",
+        "movement": "a40f42a5-cb40-4f2e-8d32-fabef8a5abda",
+        "operation": "5c91f448-e6cb-4dbf-96c3-d87cc6c4dafe",
+        "processed": true
+      },
+      {
+        "event_id": "7391c6ce-1d37-4a46-8db1-29beebaf7b1a",
+        "movement": "a40f42a5-cb40-4f2e-8d32-fabef8a5abda",
+        "operation": "5c91f448-e6cb-4dbf-96c3-d87cc6c4dafe",
+        "processed": true
+      }
+    ],
+    "exceptions": [],
+    "audit": [
+      {
+        "sequence": 1,
+        "workspace": "alpha",
+        "actor": "alice",
+        "action": "checkout_preview",
+        "ref": "54fb91c9-4d9c-4c94-8e06-d99201013caf",
+        "recorded_at": "2027-04-30 23:58:30+00:00"
+      },
+      {
+        "sequence": 2,
+        "workspace": "alpha",
+        "actor": "alice",
+        "action": "terms_accepted",
+        "ref": "54fb91c9-4d9c-4c94-8e06-d99201013caf",
+        "recorded_at": "2027-04-30 23:59:00+00:00"
+      },
+      {
+        "sequence": 3,
+        "workspace": "alpha",
+        "actor": "alice",
+        "action": "purchase_queued",
+        "ref": "5c91f448-e6cb-4dbf-96c3-d87cc6c4dafe",
+        "recorded_at": "2027-04-30 23:59:00+00:00"
+      },
+      {
+        "sequence": 4,
+        "workspace": "alpha",
+        "actor": "adapter",
+        "action": "cash_posted",
+        "ref": "a40f42a5-cb40-4f2e-8d32-fabef8a5abda",
+        "recorded_at": "2027-05-01 00:01:00+00:00"
+      },
+      {
+        "sequence": 5,
+        "workspace": "alpha",
+        "actor": "adapter",
+        "action": "license_issued",
+        "ref": "b72efd15-146b-4350-a96e-f67ec441121d",
+        "recorded_at": "2027-05-01 00:01:00+00:00"
+      },
+      {
+        "sequence": 6,
+        "workspace": "alpha",
+        "actor": "adapter",
+        "action": "duplicate_effect_suppressed",
+        "ref": "7391c6ce-1d37-4a46-8db1-29beebaf7b1a",
+        "recorded_at": "2027-05-01 00:01:00+00:00"
+      },
+      {
+        "sequence": 7,
+        "workspace": "alpha",
+        "actor": "alice",
+        "action": "roster_replaced",
+        "ref": "2",
+        "recorded_at": "2027-05-01 00:01:00+00:00"
+      }
+    ],
+    "provider_register": [
+      {
+        "operation": "5c91f448-e6cb-4dbf-96c3-d87cc6c4dafe",
+        "movement": "a40f42a5-cb40-4f2e-8d32-fabef8a5abda",
+        "event_id": "551e9776-ae6b-4e00-b053-5dd25ec70483",
+        "cents": 1900,
+        "currency": "EUR",
+        "captured_at": "2027-04-30 23:59:00+00:00"
+      }
+    ]
+  }
+}
