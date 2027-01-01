@@ -1,6 +1,6 @@
 # MEDEM — Subscription & Licensing Engine
 
-**Portfolio Preview v0.2** · Elen Medem — Product Architecture & AI-assisted Engineering
+**Portfolio Preview v0.2** · MEDEM — Product Architecture & AI-assisted Engineering
 
 ![MEDEM Innovation Lab. Subscription & Licensing Engine. Portfolio Preview v0.2.](design/project-card.png)
 
@@ -34,7 +34,7 @@ Three successful movements appear in both ledgers. A declined adjustment produce
 
 ## Product decisions
 
-Elen Medem defined the reporting-workspace customer, the three offer tiers, the exact purchase anchor, pricing rules and release criteria. She required process-loss evidence at both database handoffs before accepting Paid Workspace. For upgrades she reviewed the initial-versus-confirmed offer distinction, the ledger totals and the retained license history. Codex implemented the scoped Python modules and migrations, exercised the failure paths and assembled the evidence. The owner accepted both slices for this sandbox.
+MEDEM defined the reporting-workspace customer, the three offer tiers, the exact purchase anchor, pricing rules and release criteria. She required process-loss evidence at both database handoffs before accepting Paid Workspace. For upgrades she reviewed the initial-versus-confirmed offer distinction, the ledger totals and the retained license history. Codex implemented the scoped Python modules and migrations, exercised the failure paths and assembled the evidence. The owner accepted both slices for this sandbox.
 
 * **Customer consent.** The purchase receipt fixes the exact term end. A delayed confirmation cannot move it. Confirmed cash after that end opens an exception.
 * **Financial integrity.** An operation key follows an intent across retries. A distinct delivery ID for the same provider movement cannot create another posting.
